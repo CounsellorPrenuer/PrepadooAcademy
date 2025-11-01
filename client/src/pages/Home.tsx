@@ -263,7 +263,7 @@ export default function Home() {
               </Button>
             </Link>
             <Link href="/payment" data-testid="cta-enroll">
-              <Button size="lg" variant="outline" className="bg-white/10 text-white border-white/30 hover:bg-white/20 backdrop-blur-sm">
+              <Button size="lg" variant="outline" className="bg-white text-primary border-white hover:bg-white/90">
                 Enroll Now
               </Button>
             </Link>
