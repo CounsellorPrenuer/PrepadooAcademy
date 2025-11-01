@@ -2,25 +2,26 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Twitter } from "lucide-react";
+import logoImage from "@assets/Screenshot 2025-11-01 204805_1762015240963.png";
 
 export function Footer() {
   return (
     <footer className="bg-card border-t">
-      <div className="max-w-7xl mx-auto px-6 py-12">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-8">
+      <div className="max-w-7xl mx-auto px-6 py-16">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Column 1: Logo & Tagline */}
           <div>
             <div className="flex items-center gap-3 mb-4">
               <img 
-                src="/attached_assets/image_1762010289208.png" 
+                src={logoImage} 
                 alt="Prepadoo Academy Logo" 
-                className="h-10 w-10"
+                className="h-12 w-auto object-contain"
               />
-              <div className="font-serif text-lg font-bold text-gradient-orange-purple">
+              <div className="font-serif text-xl font-bold text-gradient-orange-purple">
                 Prepadoo Academy
               </div>
             </div>
-            <p className="text-sm text-muted-foreground mb-4 leading-relaxed">
+            <p className="text-sm text-muted-foreground font-medium mb-5 leading-relaxed">
               Empowering students through guidance, clarity & future-ready preparation.
             </p>
             <div className="flex gap-2">
@@ -41,7 +42,7 @@ export function Footer() {
 
           {/* Column 2: Quick Links */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4">Quick Links</h3>
+            <h3 className="font-bold text-foreground mb-4">Quick Links</h3>
             <ul className="space-y-2">
               {[
                 { label: "Services", path: "/services" },
@@ -51,7 +52,7 @@ export function Footer() {
               ].map((link) => (
                 <li key={link.path}>
                   <Link href={link.path} data-testid={`footer-link-${link.label.toLowerCase()}`}>
-                    <span className="text-sm text-muted-foreground hover:text-primary transition-colors cursor-pointer">
+                    <span className="text-sm text-muted-foreground font-medium hover:text-primary transition-colors cursor-pointer">
                       {link.label}
                     </span>
                   </Link>
@@ -62,17 +63,17 @@ export function Footer() {
 
           {/* Column 3: Contact Info */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4">Contact Info</h3>
+            <h3 className="font-bold text-foreground mb-4">Contact Info</h3>
             <ul className="space-y-3">
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
                 <span>admin@prepadooacademy.com</span>
               </li>
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
                 <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
                 <span>+1 (555) 123-4567</span>
               </li>
-              <li className="flex items-start gap-2 text-sm text-muted-foreground">
+              <li className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
                 <span>Available Worldwide Online</span>
               </li>
@@ -81,8 +82,8 @@ export function Footer() {
 
           {/* Column 4: Newsletter */}
           <div>
-            <h3 className="font-semibold text-foreground mb-4">Stay Updated</h3>
-            <p className="text-sm text-muted-foreground mb-3">
+            <h3 className="font-bold text-foreground mb-4">Stay Updated</h3>
+            <p className="text-sm text-muted-foreground font-medium mb-3">
               Subscribe to our newsletter for the latest updates.
             </p>
             <div className="flex gap-2">
@@ -100,11 +101,11 @@ export function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="border-t pt-6 flex flex-col md:flex-row justify-between items-center gap-4">
-          <p className="text-sm text-muted-foreground text-center md:text-left">
+        <div className="border-t pt-8 flex flex-col md:flex-row justify-between items-center gap-4">
+          <p className="text-sm text-muted-foreground font-medium text-center md:text-left">
             Prepadoo Academy © 2025 | All Rights Reserved
           </p>
-          <div className="flex gap-4 text-sm text-muted-foreground">
+          <div className="flex gap-4 text-sm text-muted-foreground font-medium">
             <button className="hover:text-primary transition-colors" data-testid="link-privacy">
               Privacy Policy
             </button>
