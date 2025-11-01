@@ -18,7 +18,6 @@ export function Header() {
   }, []);
 
   const navLinks = [
-    { label: "Home", path: "/" },
     { label: "About", path: "/about" },
     { label: "Services", path: "/services" },
     { label: "Workshops", path: "/workshops" },
@@ -37,14 +36,14 @@ export function Header() {
       }`}
     >
       <div className="max-w-7xl mx-auto px-6">
-        <div className="flex items-center justify-between h-20">
+        <div className="flex items-center justify-between h-24">
           {/* Logo */}
           <Link href="/" data-testid="link-home">
             <div className="flex items-center gap-3 hover-elevate cursor-pointer p-2 -ml-2 rounded-md transition-all">
               <img 
                 src={logoImage} 
                 alt="Prepadoo Academy Logo" 
-                className="h-[42px] w-auto object-contain"
+                className="h-[50px] w-auto object-contain"
                 onError={(e) => {
                   e.currentTarget.style.display = 'none';
                   const fallback = e.currentTarget.nextElementSibling;
@@ -55,10 +54,10 @@ export function Header() {
                 Prepadoo Academy
               </div>
               <div>
-                <div className="font-serif text-xl font-bold text-gradient-orange-purple">
+                <div className="font-serif text-2xl font-bold text-gradient-orange-purple">
                   Prepadoo Academy
                 </div>
-                <div className="text-xs text-muted-foreground -mt-1">
+                <div className="text-sm text-muted-foreground -mt-0.5 font-medium">
                   Your Journey, Our Guidance
                 </div>
               </div>

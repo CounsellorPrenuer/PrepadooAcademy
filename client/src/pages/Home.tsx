@@ -95,7 +95,7 @@ export default function Home() {
             {/* Right: Image */}
             <div className="relative flex justify-center lg:justify-end">
               <div className="relative flex flex-col items-center mt-6 lg:mt-0">
-                <div className={`relative w-[140px] h-[140px] rounded-full shadow-md border-2 border-purple-300 overflow-hidden transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}>
+                <div className={`relative w-[165px] h-[165px] rounded-full shadow-md border-2 border-purple-300 overflow-hidden transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}>
                   {!imageError ? (
                     <img
                       src={mentorImage}
@@ -110,7 +110,7 @@ export default function Home() {
                     />
                   ) : (
                     <div className="w-full h-full bg-accent flex items-center justify-center">
-                      <UserCircle className="w-20 h-20 text-muted-foreground" />
+                      <UserCircle className="w-24 h-24 text-muted-foreground" />
                     </div>
                   )}
                 </div>
