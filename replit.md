@@ -23,11 +23,13 @@ Preferred communication style: Simple, everyday language.
 **Component Structure:**
 - **Pages**: Route-based page components (`/client/src/pages/`) for public-facing pages (Home, About, Services, etc.) and admin pages (Login, Dashboard)
 - **Shared Components**: Reusable UI components (`/client/src/components/`) including Header, Footer, and admin-specific managers
+  - **BrandLogo**: Global logo component with automatic error handling and SVG fallback (graduation cap icon)
 - **UI Library**: shadcn/ui components (`/client/src/components/ui/`) built on Radix UI primitives
 - **Styling**: Tailwind CSS with custom design system following Aceternity UI principles
   - Custom color palette: White, Orange, Purple theme
   - Typography: Inter/DM Sans (primary), Playfair Display/Lora (secondary)
   - Design focus: Professional, trust-building, educational clarity
+  - **Brand Assets**: Complete Prepadoo Academy logo with graduation cap, open book, and tagline at `/attached_assets/Screenshot 2025-11-01 204805_1762019668397.png`
 
 **State Management:**
 - TanStack Query (React Query) for server state management

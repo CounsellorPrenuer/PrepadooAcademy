@@ -63,8 +63,8 @@ export default function AdminLogin() {
           <div className="text-center">
             <BrandLogo 
               className="justify-center mb-4" 
-              height="h-[48px]"
-              textSize="text-2xl"
+              height="h-[120px]"
+              showText={false}
             />
             <h1 className="text-2xl font-bold mb-2">Admin Login</h1>
             <p className="text-muted-foreground">

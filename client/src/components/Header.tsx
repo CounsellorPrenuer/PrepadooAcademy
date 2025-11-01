@@ -39,19 +39,11 @@ export function Header() {
         <div className="flex items-center justify-between h-24">
           {/* Logo */}
           <Link href="/" data-testid="link-home">
-            <div className="flex items-center gap-3 hover-elevate cursor-pointer p-2 -ml-2 rounded-md transition-all">
+            <div className="hover-elevate cursor-pointer p-2 -ml-2 rounded-md transition-all">
               <BrandLogo 
-                height="h-[50px]"
+                height="h-[80px]"
                 showText={false}
               />
-              <div>
-                <div className="font-serif text-2xl font-bold text-gradient-orange-purple">
-                  Prepadoo Academy
-                </div>
-                <div className="text-sm text-muted-foreground -mt-0.5 font-medium">
-                  Your Journey, Our Guidance
-                </div>
-              </div>
             </div>
           </Link>
 

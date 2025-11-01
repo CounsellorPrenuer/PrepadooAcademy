@@ -81,13 +81,10 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <BrandLogo 
-                height="h-[42px]"
+                height="h-[60px]"
                 showText={false}
               />
               <div>
-                <div className="font-serif text-xl font-bold text-gradient-orange-purple">
-                  Prepadoo Academy
-                </div>
                 <div className="text-xs text-muted-foreground">Admin Dashboard</div>
               </div>
             </div>
