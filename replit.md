@@ -29,7 +29,9 @@ Preferred communication style: Simple, everyday language.
   - Custom color palette: White, Orange, Purple theme
   - Typography: Inter/DM Sans (primary), Playfair Display/Lora (secondary)
   - Design focus: Professional, trust-building, educational clarity
-  - **Brand Assets**: Complete Prepadoo Academy logo with graduation cap, open book, and tagline at `/attached_assets/Screenshot 2025-11-01 204805_1762019668397.png`
+  - **Brand Assets**: Complete Prepadoo Academy logo with graduation cap, open book, and tagline at `/attached_assets/Screenshot 2025-11-01 204805_1762019908515.png`
+  - **Image Error Handling**: Global BrandLogo component with automatic fallback to SVG graduation cap icon on load failure
+  - **Logo Sizing Strategy**: Consistent sizing across platform - Header: 60px, Footer: 80px, Admin Dashboard: 42px, Admin Login: 100px
 
 **State Management:**
 - TanStack Query (React Query) for server state management

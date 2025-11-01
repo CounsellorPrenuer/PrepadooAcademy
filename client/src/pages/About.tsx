@@ -1,10 +1,12 @@
+import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Award, BookOpen, Users, Target, Heart, Lightbulb } from "lucide-react";
+import { Award, BookOpen, Users, Target, Heart, Lightbulb, User } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { HomepageContent } from "@shared/schema";
 
 export default function About() {
+  const [imageError, setImageError] = useState(false);
   const { data: homepage, isLoading } = useQuery<HomepageContent>({
     queryKey: ["/api/homepage"],
   });
@@ -32,13 +34,21 @@ export default function About() {
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Image */}
           <div className="relative">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-              <img
-                src="/attached_assets/image_1762010263957.png"
-                alt="Raghuveer Pasapula"
-                className="w-full h-auto object-cover"
-                data-testid="img-about-raghuveer"
-              />
+            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-card">
+              {!imageError ? (
+                <img
+                  src="/attached_assets/image_1762010263957.png"
+                  alt="Raghuveer Pasapula"
+                  className="w-full h-auto object-cover"
+                  data-testid="img-about-raghuveer"
+                  onError={() => setImageError(true)}
+                  loading="lazy"
+                />
+              ) : (
+                <div className="w-full aspect-square flex items-center justify-center">
+                  <User className="w-32 h-32 text-muted-foreground" />
+                </div>
+              )}
             </div>
           </div>
 

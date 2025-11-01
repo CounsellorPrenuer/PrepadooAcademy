@@ -41,7 +41,7 @@ export function Header() {
           <Link href="/" data-testid="link-home">
             <div className="hover-elevate cursor-pointer p-2 -ml-2 rounded-md transition-all">
               <BrandLogo 
-                height="h-[80px]"
+                height="h-[60px]"
                 showText={false}
               />
             </div>

@@ -62,8 +62,8 @@ export default function AdminLogin() {
         <CardContent className="p-8 space-y-6">
           <div className="text-center">
             <BrandLogo 
-              className="justify-center mb-4" 
-              height="h-[120px]"
+              className="justify-center mb-6" 
+              height="h-[100px]"
               showText={false}
             />
             <h1 className="text-2xl font-bold mb-2">Admin Login</h1>

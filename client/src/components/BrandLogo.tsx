@@ -6,14 +6,16 @@ interface BrandLogoProps {
   showText?: boolean;
   textSize?: string;
   textClassName?: string;
+  lazy?: boolean;
 }
 
 export function BrandLogo({ 
   className = "", 
   height = "h-[42px]",
-  showText = true,
+  showText = false,
   textSize = "text-xl",
-  textClassName = ""
+  textClassName = "",
+  lazy = false
 }: BrandLogoProps) {
   const [imageError, setImageError] = useState(false);
 
@@ -25,11 +27,11 @@ export function BrandLogo({
     <div className={`flex items-center gap-3 ${className}`}>
       {!imageError ? (
         <img 
-          src="/attached_assets/Screenshot 2025-11-01 204805_1762019668397.png" 
+          src="/attached_assets/Screenshot 2025-11-01 204805_1762019908515.png" 
           alt="Prepadoo Academy Logo" 
           className={`${height} w-auto object-contain`}
           onError={handleImageError}
-          loading="eager"
+          loading={lazy ? "lazy" : "eager"}
         />
       ) : (
         <div className={`${height} w-auto flex items-center justify-center`}>

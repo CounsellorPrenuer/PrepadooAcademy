@@ -13,8 +13,9 @@ export function Footer() {
           <div>
             <BrandLogo 
               className="mb-4" 
-              height="h-[100px]"
+              height="h-[80px]"
               showText={false}
+              lazy={true}
             />
             <p className="text-sm text-muted-foreground font-medium mb-5 leading-relaxed">
               Empowering students through guidance, clarity & future-ready preparation.
