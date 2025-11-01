@@ -77,6 +77,12 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-3">
+            <Link href="/student/login" data-testid="link-student-portal">
+              <Button variant="outline" size="sm">
+                <GraduationCap className="h-4 w-4 mr-2" />
+                Student Portal
+              </Button>
+            </Link>
             <Link href="/payment" data-testid="link-enroll">
               <Button variant="default" className="bg-primary hover-elevate">
                 Enroll Now
@@ -115,6 +121,16 @@ export function Header() {
                   </Button>
                 </Link>
               ))}
+              <Link href="/student/login" data-testid="mobile-link-student-portal">
+                <Button
+                  variant="outline"
+                  className="w-full mt-2"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                >
+                  <GraduationCap className="h-4 w-4 mr-2" />
+                  Student Portal
+                </Button>
+              </Link>
               <Link href="/payment" data-testid="mobile-link-enroll">
                 <Button
                   className="w-full mt-2"

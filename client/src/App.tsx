@@ -17,6 +17,9 @@ import Contact from "@/pages/Contact";
 import Payment from "@/pages/Payment";
 import AdminLogin from "@/pages/admin/Login";
 import AdminDashboard from "@/pages/admin/Dashboard";
+import StudentLogin from "@/pages/student/Login";
+import StudentRegister from "@/pages/student/Register";
+import StudentDashboard from "@/pages/student/Dashboard";
 
 function Router() {
   return (
@@ -71,6 +74,11 @@ function Router() {
       {/* Admin Routes */}
       <Route path="/admin/login" component={AdminLogin} />
       <Route path="/admin/dashboard" component={AdminDashboard} />
+
+      {/* Student Routes */}
+      <Route path="/student/login" component={StudentLogin} />
+      <Route path="/student/register" component={StudentRegister} />
+      <Route path="/student/dashboard" component={StudentDashboard} />
 
       {/* Fallback to 404 */}
       <Route component={NotFound} />
