@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Menu, X, GraduationCap } from "lucide-react";
+import logoImage from "@assets/Screenshot 2025-11-01 204805_1762015240963.png";
 
 export function Header() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -41,10 +42,18 @@ export function Header() {
           <Link href="/" data-testid="link-home">
             <div className="flex items-center gap-3 hover-elevate cursor-pointer p-2 -ml-2 rounded-md transition-all">
               <img 
-                src="/attached_assets/image_1762010289208.png" 
+                src={logoImage} 
                 alt="Prepadoo Academy Logo" 
-                className="h-10 w-10"
+                className="h-[42px] w-auto object-contain"
+                onError={(e) => {
+                  e.currentTarget.style.display = 'none';
+                  const fallback = e.currentTarget.nextElementSibling;
+                  if (fallback) fallback.classList.remove('hidden');
+                }}
               />
+              <div className="hidden font-serif text-xl font-bold text-gradient-orange-purple">
+                Prepadoo Academy
+              </div>
               <div>
                 <div className="font-serif text-xl font-bold text-gradient-orange-purple">
                   Prepadoo Academy

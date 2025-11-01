@@ -2,11 +2,16 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ArrowRight, BookOpen, FileEdit, Briefcase, GraduationCap, Users, TrendingUp, Award } from "lucide-react";
+import { ArrowRight, BookOpen, FileEdit, Briefcase, GraduationCap, Users, TrendingUp, Award, UserCircle } from "lucide-react";
 import { useQuery } from "@tanstack/react-query";
 import type { HomepageContent, Service } from "@shared/schema";
+import { useState } from "react";
+import mentorImage from "@assets/Screenshot 2025-11-01 204735_1762015254427.png";
 
 export default function Home() {
+  const [imageLoaded, setImageLoaded] = useState(false);
+  const [imageError, setImageError] = useState(false);
+
   const { data: homepage, isLoading: homepageLoading } = useQuery<HomepageContent>({
     queryKey: ["/api/homepage"],
   });
@@ -88,25 +93,37 @@ export default function Home() {
             </div>
 
             {/* Right: Image */}
-            <div className="relative">
-              <div className="relative rounded-2xl overflow-hidden shadow-2xl">
-                <div className="absolute inset-0 bg-gradient-to-tr from-primary/20 to-chart-2/20 z-10" />
-                <img
-                  src="/attached_assets/image_1762010263957.png"
-                  alt="Raghuveer Pasapula - Education Mentor"
-                  className="w-full h-auto object-cover"
-                  data-testid="img-mentor"
-                />
-              </div>
-              {/* Floating Badge */}
-              <div className="absolute -bottom-6 -left-6 bg-card border shadow-lg rounded-xl p-4 hover-elevate">
-                <div className="flex items-center gap-3">
-                  <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
-                    <GraduationCap className="w-6 h-6 text-primary" />
-                  </div>
-                  <div>
-                    <div className="font-semibold text-sm">Raghuveer Pasapula</div>
-                    <div className="text-xs text-muted-foreground">Founder & Mentor</div>
+            <div className="relative flex justify-center lg:justify-end">
+              <div className="relative flex flex-col items-center mt-6 lg:mt-0">
+                <div className={`relative w-[140px] h-[140px] rounded-full shadow-md border-2 border-purple-300 overflow-hidden transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}>
+                  {!imageError ? (
+                    <img
+                      src={mentorImage}
+                      alt="Raghuveer Pasapula - Education Mentor"
+                      className="w-full h-full object-cover"
+                      data-testid="img-mentor"
+                      onLoad={() => setImageLoaded(true)}
+                      onError={() => {
+                        setImageError(true);
+                        setImageLoaded(true);
+                      }}
+                    />
+                  ) : (
+                    <div className="w-full h-full bg-accent flex items-center justify-center">
+                      <UserCircle className="w-20 h-20 text-muted-foreground" />
+                    </div>
+                  )}
+                </div>
+                {/* Floating Badge */}
+                <div className="mt-6 bg-card border shadow-lg rounded-xl p-4 hover-elevate">
+                  <div className="flex items-center gap-3">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                      <GraduationCap className="w-6 h-6 text-primary" />
+                    </div>
+                    <div>
+                      <div className="font-semibold text-sm">Raghuveer Pasapula</div>
+                      <div className="text-xs text-muted-foreground">Founder & Mentor</div>
+                    </div>
                   </div>
                 </div>
               </div>
