@@ -1,0 +1,171 @@
+Build a complete end-to-end full-stack web application called “Prepadoo Academy” with the following requirements:
+
+🎯 Core Brand & Purpose
+
+Prepadoo Academy is an education & career mentoring platform by Raghuveer Pasapula, focused on:
+
+SAT Coaching (Math & English)
+
+SOP & Essay Review
+
+Resume Building
+
+Career Guidance & Mentorship
+
+Admission Guidance (India & Abroad)
+
+Workshops & Seminars for schools & colleges
+
+Tone: Professional, Trust-building, Student-Focused, Inspiring
+
+🎨 Theme & UI Requirements
+
+Color Palette: White, Orange & Purple
+
+Modern, clean, elegant UI
+
+Soft animations & hover effects
+
+Responsive for all devices
+
+Use Acenternity UI for front-end & admin UI components
+
+Use elegant cards, icons, banners, gradients, and subtle motion effects
+
+Use professional education imagery, illustrations, and icons
+
+🏠 Public Pages
+
+Home
+
+About Raghuveer
+
+Services
+
+Workshops & Seminars
+
+Admissions & SAT Programs
+
+Testimonials
+
+Blog / Resource Articles
+
+Contact Page
+
+Payment Page
+
+Include hero section, highlights, benefits, student success emphasis, and a high-authority mentor profile intro.
+
+✍️ Content Requirements
+
+Use real content from client input:
+
+About
+
+I am an educator and mentor with a passion for helping students find their path...
+Successfully tutored thousands for SAT & mentored students for top universities & B-Schools…
+EdTech & corporate background…
+At Prepadoo Academy we prepare students not just for tests but for their future.
+
+Make About section inspirational and credibility-driven.
+
+⚙️ Functional Requirements
+✅ Public-Facing Website
+
+All pages dynamic (data stored in DB)
+
+Services & programs clickable with details modals
+
+Blog article section with preview + “Read more”
+
+Testimonials slider
+
+Contact form (send email + store in DB)
+
+✅ Razorpay Integration
+
+Payment page with plans (SAT Prep, Essay Review, Admission Mentorship)
+
+Order creation + tracking + success confirmation
+
+Payment history visible in admin dashboard
+
+✅ Admin Dashboard (secure, /admin)
+
+Admin credentials:
+
+Email: admin@prepadooacademy.com
+
+Password: prepadoo123
+
+Admin can:
+
+Login/logout with session auth
+
+Edit homepage text & banners
+
+Add/update/delete services
+
+Add/update/delete blogs
+
+Add/update/delete testimonials
+
+View & verify payments/orders
+
+View contact form submissions
+
+UI requirements:
+
+Clean cards, modals, tables & graphs
+
+Stats panel: leads, students mentored, payments, conversions etc.
+
+📦 Tech Stack
+
+Frontend: React + Tailwind + Acenternity UI
+
+Backend: Node.js / Express
+
+DB: MongoDB or PostgreSQL
+
+Auth: Session based admin login
+
+Payments: Razorpay
+
+Deployment: Fully deployable version
+
+🧠 Key Features
+
+Smooth micro-animations, tooltips, cards, counters
+
+Interactive stats for number of students coached, SAT scores improved, admissions
+
+Blog cards with modals
+
+Sticky header & footer
+
+SEO-optimized structure
+
+🔗 Social Media Buttons
+
+Add placeholder icons for:
+
+LinkedIn
+
+Instagram
+
+Facebook
+
+Twitter (X)
+
+(Links will be added later)
+
+📍 Footer Text
+
+Prepadoo Academy © 2025 | All Rights Reserved
+Empowering students through guidance, clarity & future-ready preparation.
+Privacy Policy | Terms of Service
+
+🚀 Goal
+
+Deliver a beautiful, high-trust, performance-optimized, student-focused full-stack coaching & admissions guidance website with full CMS + payments.
