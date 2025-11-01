@@ -30,6 +30,7 @@ import { TestimonialsManager } from "@/components/admin/TestimonialsManager";
 import { ContactsViewer } from "@/components/admin/ContactsViewer";
 import { PaymentsViewer } from "@/components/admin/PaymentsViewer";
 import type { Admin } from "@shared/schema";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
@@ -79,10 +80,9 @@ export default function AdminDashboard() {
         <div className="max-w-7xl mx-auto px-6 py-4">
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
-              <img 
-                src="/attached_assets/image_1762010289208.png" 
-                alt="Prepadoo Academy Logo" 
-                className="h-12 w-auto object-contain"
+              <BrandLogo 
+                height="h-[42px]"
+                showText={false}
               />
               <div>
                 <div className="font-serif text-xl font-bold text-gradient-orange-purple">

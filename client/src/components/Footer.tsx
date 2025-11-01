@@ -2,7 +2,7 @@ import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Twitter } from "lucide-react";
-import logoImage from "@assets/Screenshot 2025-11-01 204805_1762015240963.png";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export function Footer() {
   return (
@@ -11,16 +11,11 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-10">
           {/* Column 1: Logo & Tagline */}
           <div>
-            <div className="flex items-center gap-3 mb-4">
-              <img 
-                src={logoImage} 
-                alt="Prepadoo Academy Logo" 
-                className="h-12 w-auto object-contain"
-              />
-              <div className="font-serif text-xl font-bold text-gradient-orange-purple">
-                Prepadoo Academy
-              </div>
-            </div>
+            <BrandLogo 
+              className="mb-4" 
+              height="h-12"
+              textSize="text-xl"
+            />
             <p className="text-sm text-muted-foreground font-medium mb-5 leading-relaxed">
               Empowering students through guidance, clarity & future-ready preparation.
             </p>
