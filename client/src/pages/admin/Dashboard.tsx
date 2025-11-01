@@ -80,7 +80,7 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
-                src="/attached_assets/prepadoo-academy-logo.png" 
+                src="/attached_assets/image_1762010289208.png" 
                 alt="Prepadoo Academy Logo" 
                 className="h-12 w-auto object-contain"
               />

@@ -62,7 +62,7 @@ export default function AdminLogin() {
           <div className="text-center">
             <div className="flex items-center justify-center gap-3 mb-4">
               <img 
-                src="/attached_assets/prepadoo-academy-logo.png" 
+                src="/attached_assets/image_1762010289208.png" 
                 alt="Prepadoo Academy Logo" 
                 className="h-12 w-auto object-contain"
               />
