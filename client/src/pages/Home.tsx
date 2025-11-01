@@ -100,7 +100,7 @@ export default function Home() {
                     <img
                       src={mentorImage}
                       alt="Raghuveer Pasapula - Education Mentor"
-                      className="w-full h-full object-cover"
+                      className="w-full h-full object-cover object-[center_20%]"
                       data-testid="img-mentor"
                       onLoad={() => setImageLoaded(true)}
                       onError={() => {
