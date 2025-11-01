@@ -13,7 +13,7 @@ export function Footer() {
           <div>
             <BrandLogo 
               className="mb-4" 
-              height="h-12"
+              height="h-[42px]"
               textSize="text-xl"
             />
             <p className="text-sm text-muted-foreground font-medium mb-5 leading-relaxed">
