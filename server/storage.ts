@@ -7,6 +7,11 @@ import {
   testimonials,
   contacts,
   payments,
+  students,
+  enrollments,
+  courseMaterials,
+  sessions,
+  chatMessages,
   type Admin,
   type InsertAdmin,
   type HomepageContent,
@@ -21,9 +26,19 @@ import {
   type InsertContact,
   type Payment,
   type InsertPayment,
+  type Student,
+  type InsertStudent,
+  type Enrollment,
+  type InsertEnrollment,
+  type CourseMaterial,
+  type InsertCourseMaterial,
+  type Session,
+  type InsertSession,
+  type ChatMessage,
+  type InsertChatMessage,
 } from "@shared/schema";
 import { db } from "./db";
-import { eq } from "drizzle-orm";
+import { eq, desc, asc } from "drizzle-orm";
 
 export interface IStorage {
   // Admin operations
@@ -68,6 +83,35 @@ export interface IStorage {
   getPaymentByOrderId(orderId: string): Promise<Payment | undefined>;
   createPayment(payment: InsertPayment): Promise<Payment>;
   updatePayment(id: string, payment: Partial<InsertPayment>): Promise<Payment>;
+
+  // Student operations
+  getStudent(id: string): Promise<Student | undefined>;
+  getStudentByEmail(email: string): Promise<Student | undefined>;
+  createStudent(student: InsertStudent): Promise<Student>;
+  updateStudentLoginTime(id: string): Promise<void>;
+
+  // Enrollment operations
+  getAllEnrollments(): Promise<Enrollment[]>;
+  getEnrollmentsByStudent(studentId: string): Promise<Enrollment[]>;
+  createEnrollment(enrollment: InsertEnrollment): Promise<Enrollment>;
+  updateEnrollmentProgress(id: string, progress: number): Promise<Enrollment>;
+
+  // Course material operations
+  getMaterialsByCourse(courseName: string): Promise<CourseMaterial[]>;
+  createCourseMaterial(material: InsertCourseMaterial): Promise<CourseMaterial>;
+  updateCourseMaterial(id: string, material: Partial<InsertCourseMaterial>): Promise<CourseMaterial>;
+  deleteCourseMaterial(id: string): Promise<void>;
+
+  // Session operations
+  getAllSessions(): Promise<Session[]>;
+  getSessionsByStudent(studentId: string): Promise<Session[]>;
+  createSession(session: InsertSession): Promise<Session>;
+  updateSession(id: string, session: Partial<InsertSession>): Promise<Session>;
+  deleteSession(id: string): Promise<void>;
+
+  // Chat operations
+  getChatMessages(sessionId: string): Promise<ChatMessage[]>;
+  createChatMessage(message: InsertChatMessage): Promise<ChatMessage>;
 }
 
 export class DatabaseStorage implements IStorage {
@@ -265,6 +309,135 @@ export class DatabaseStorage implements IStorage {
       .where(eq(payments.id, id))
       .returning();
     return updated;
+  }
+
+  // Student operations
+  async getStudent(id: string): Promise<Student | undefined> {
+    const [student] = await db.select().from(students).where(eq(students.id, id));
+    return student || undefined;
+  }
+
+  async getStudentByEmail(email: string): Promise<Student | undefined> {
+    const [student] = await db.select().from(students).where(eq(students.email, email));
+    return student || undefined;
+  }
+
+  async createStudent(student: InsertStudent): Promise<Student> {
+    const [created] = await db
+      .insert(students)
+      .values(student)
+      .returning();
+    return created;
+  }
+
+  async updateStudentLoginTime(id: string): Promise<void> {
+    await db
+      .update(students)
+      .set({ lastLoginAt: new Date() })
+      .where(eq(students.id, id));
+  }
+
+  // Enrollment operations
+  async getAllEnrollments(): Promise<Enrollment[]> {
+    return await db.select().from(enrollments);
+  }
+
+  async getEnrollmentsByStudent(studentId: string): Promise<Enrollment[]> {
+    return await db.select().from(enrollments).where(eq(enrollments.studentId, studentId));
+  }
+
+  async createEnrollment(enrollment: InsertEnrollment): Promise<Enrollment> {
+    const [created] = await db
+      .insert(enrollments)
+      .values(enrollment)
+      .returning();
+    return created;
+  }
+
+  async updateEnrollmentProgress(id: string, progress: number): Promise<Enrollment> {
+    const [updated] = await db
+      .update(enrollments)
+      .set({ progress })
+      .where(eq(enrollments.id, id))
+      .returning();
+    return updated;
+  }
+
+  // Course material operations
+  async getMaterialsByCourse(courseName: string): Promise<CourseMaterial[]> {
+    return await db
+      .select()
+      .from(courseMaterials)
+      .where(eq(courseMaterials.courseName, courseName))
+      .orderBy(asc(courseMaterials.order));
+  }
+
+  async createCourseMaterial(material: InsertCourseMaterial): Promise<CourseMaterial> {
+    const [created] = await db
+      .insert(courseMaterials)
+      .values(material)
+      .returning();
+    return created;
+  }
+
+  async updateCourseMaterial(id: string, material: Partial<InsertCourseMaterial>): Promise<CourseMaterial> {
+    const [updated] = await db
+      .update(courseMaterials)
+      .set(material)
+      .where(eq(courseMaterials.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteCourseMaterial(id: string): Promise<void> {
+    await db.delete(courseMaterials).where(eq(courseMaterials.id, id));
+  }
+
+  // Session operations
+  async getAllSessions(): Promise<Session[]> {
+    return await db.select().from(sessions);
+  }
+
+  async getSessionsByStudent(studentId: string): Promise<Session[]> {
+    return await db.select().from(sessions).where(eq(sessions.studentId, studentId));
+  }
+
+  async createSession(session: InsertSession): Promise<Session> {
+    const [created] = await db
+      .insert(sessions)
+      .values(session)
+      .returning();
+    return created;
+  }
+
+  async updateSession(id: string, session: Partial<InsertSession>): Promise<Session> {
+    const [updated] = await db
+      .update(sessions)
+      .set(session)
+      .where(eq(sessions.id, id))
+      .returning();
+    return updated;
+  }
+
+  async deleteSession(id: string): Promise<void> {
+    await db.delete(sessions).where(eq(sessions.id, id));
+  }
+
+  // Chat operations
+  async getChatMessages(sessionId: string): Promise<ChatMessage[]> {
+    return await db
+      .select()
+      .from(chatMessages)
+      .where(eq(chatMessages.sessionId, sessionId))
+      .orderBy(asc(chatMessages.createdAt));
+  }
+
+  async createChatMessage(message: InsertChatMessage): Promise<ChatMessage> {
+    const [created] = await db
+      .insert(chatMessages)
+      .values(message)
+      .returning();
+    return created;
   }
 }
 

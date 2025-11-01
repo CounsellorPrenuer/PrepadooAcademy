@@ -9,7 +9,9 @@ import Razorpay from "razorpay";
 import { sendContactNotification, sendPaymentConfirmation } from "./email";
 import { pool } from "./db";
 import { 
-  adminLoginSchema, 
+  adminLoginSchema,
+  studentLoginSchema,
+  studentRegisterSchema,
   insertServiceSchema,
   updateServiceSchema,
   insertBlogSchema,
@@ -21,6 +23,12 @@ import {
   paymentVerificationSchema,
   insertHomepageContentSchema,
   updateHomepageContentSchema,
+  insertCourseMaterialSchema,
+  updateCourseMaterialSchema,
+  insertSessionSchema,
+  updateSessionSchema,
+  insertChatMessageSchema,
+  insertEnrollmentSchema,
 } from "@shared/schema";
 
 // Server-side payment plans configuration
@@ -45,6 +53,7 @@ const PAYMENT_PLANS: Record<string, { name: string; amount: number; currency: st
 declare module "express-session" {
   interface SessionData {
     adminId: string;
+    studentId: string;
   }
 }
 
@@ -449,6 +458,274 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json({ message: "Payment verified successfully" });
     } catch (error: any) {
       res.status(400).json({ message: error.message || "Payment verification failed" });
+    }
+  });
+
+  // ===== STUDENT AUTH ROUTES =====
+
+  // Middleware to check if student is authenticated
+  const requireStudent = async (req: Request, res: Response, next: Function) => {
+    if (!req.session.studentId) {
+      return res.status(401).json({ message: "Unauthorized - Please login" });
+    }
+    next();
+  };
+
+  // Student Registration (Public)
+  app.post("/api/student/register", async (req: Request, res: Response) => {
+    try {
+      const data = studentRegisterSchema.parse(req.body);
+
+      // Check if student already exists
+      const existing = await storage.getStudentByEmail(data.email);
+      if (existing) {
+        return res.status(400).json({ message: "Email already registered" });
+      }
+
+      // Hash password
+      const hashedPassword = await bcrypt.hash(data.password, 10);
+
+      // Create student
+      const student = await storage.createStudent({
+        ...data,
+        password: hashedPassword,
+      });
+
+      // Set session
+      req.session.studentId = student.id;
+
+      res.status(201).json({
+        id: student.id,
+        email: student.email,
+        name: student.name,
+      });
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Registration failed" });
+    }
+  });
+
+  // Student Login (Public)
+  app.post("/api/student/login", async (req: Request, res: Response) => {
+    try {
+      const { email, password } = studentLoginSchema.parse(req.body);
+
+      const student = await storage.getStudentByEmail(email);
+      if (!student) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      const validPassword = await bcrypt.compare(password, student.password);
+      if (!validPassword) {
+        return res.status(401).json({ message: "Invalid credentials" });
+      }
+
+      // Update last login time
+      await storage.updateStudentLoginTime(student.id);
+
+      // Set session
+      req.session.studentId = student.id;
+
+      res.json({
+        id: student.id,
+        email: student.email,
+        name: student.name,
+      });
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Login failed" });
+    }
+  });
+
+  // Student Logout
+  app.post("/api/student/logout", (req: Request, res: Response) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ message: "Logout failed" });
+      }
+      res.json({ message: "Logged out successfully" });
+    });
+  });
+
+  // Get Current Student
+  app.get("/api/student/me", requireStudent, async (req: Request, res: Response) => {
+    try {
+      const student = await storage.getStudent(req.session.studentId!);
+      if (!student) {
+        return res.status(404).json({ message: "Student not found" });
+      }
+
+      res.json({
+        id: student.id,
+        email: student.email,
+        name: student.name,
+        phone: student.phone,
+      });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch student" });
+    }
+  });
+
+  // ===== ENROLLMENT ROUTES =====
+
+  // Get Student Enrollments
+  app.get("/api/student/enrollments", requireStudent, async (req: Request, res: Response) => {
+    try {
+      const enrollments = await storage.getEnrollmentsByStudent(req.session.studentId!);
+      res.json(enrollments);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch enrollments" });
+    }
+  });
+
+  // Create Enrollment (Admin Only)
+  app.post("/api/enrollments", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const enrollment = insertEnrollmentSchema.parse(req.body);
+      const created = await storage.createEnrollment(enrollment);
+      res.status(201).json(created);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Failed to create enrollment" });
+    }
+  });
+
+  // Update Enrollment Progress (Student or Admin)
+  app.patch("/api/enrollments/:id/progress", requireStudent, async (req: Request, res: Response) => {
+    try {
+      const { progress } = req.body;
+      const updated = await storage.updateEnrollmentProgress(req.params.id, progress);
+      res.json(updated);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to update progress" });
+    }
+  });
+
+  // Get All Enrollments (Admin Only)
+  app.get("/api/enrollments", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const enrollments = await storage.getAllEnrollments();
+      res.json(enrollments);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch enrollments" });
+    }
+  });
+
+  // ===== COURSE MATERIAL ROUTES =====
+
+  // Get Course Materials (Student)
+  app.get("/api/course/:courseName/materials", requireStudent, async (req: Request, res: Response) => {
+    try {
+      const materials = await storage.getMaterialsByCourse(req.params.courseName);
+      res.json(materials);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch course materials" });
+    }
+  });
+
+  // Create Course Material (Admin Only)
+  app.post("/api/course-materials", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const material = insertCourseMaterialSchema.parse(req.body);
+      const created = await storage.createCourseMaterial(material);
+      res.status(201).json(created);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Failed to create material" });
+    }
+  });
+
+  // Update Course Material (Admin Only)
+  app.put("/api/course-materials/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const material = updateCourseMaterialSchema.parse(req.body);
+      const updated = await storage.updateCourseMaterial(req.params.id, material);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Failed to update material" });
+    }
+  });
+
+  // Delete Course Material (Admin Only)
+  app.delete("/api/course-materials/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      await storage.deleteCourseMaterial(req.params.id);
+      res.json({ message: "Material deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete material" });
+    }
+  });
+
+  // ===== SESSION ROUTES =====
+
+  // Get Student Sessions
+  app.get("/api/student/sessions", requireStudent, async (req: Request, res: Response) => {
+    try {
+      const sessions = await storage.getSessionsByStudent(req.session.studentId!);
+      res.json(sessions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch sessions" });
+    }
+  });
+
+  // Get All Sessions (Admin Only)
+  app.get("/api/sessions", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const sessions = await storage.getAllSessions();
+      res.json(sessions);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch sessions" });
+    }
+  });
+
+  // Create Session (Admin Only)
+  app.post("/api/sessions", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const session = insertSessionSchema.parse(req.body);
+      const created = await storage.createSession(session);
+      res.status(201).json(created);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Failed to create session" });
+    }
+  });
+
+  // Update Session (Admin Only)
+  app.put("/api/sessions/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      const session = updateSessionSchema.parse(req.body);
+      const updated = await storage.updateSession(req.params.id, session);
+      res.json(updated);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Failed to update session" });
+    }
+  });
+
+  // Delete Session (Admin Only)
+  app.delete("/api/sessions/:id", requireAdmin, async (req: Request, res: Response) => {
+    try {
+      await storage.deleteSession(req.params.id);
+      res.json({ message: "Session deleted successfully" });
+    } catch (error) {
+      res.status(500).json({ message: "Failed to delete session" });
+    }
+  });
+
+  // ===== CHAT ROUTES =====
+
+  // Get Chat Messages (Public - with sessionId)
+  app.get("/api/chat/:sessionId/messages", async (req: Request, res: Response) => {
+    try {
+      const messages = await storage.getChatMessages(req.params.sessionId);
+      res.json(messages);
+    } catch (error) {
+      res.status(500).json({ message: "Failed to fetch messages" });
+    }
+  });
+
+  // Send Chat Message (Public)
+  app.post("/api/chat/messages", async (req: Request, res: Response) => {
+    try {
+      const message = insertChatMessageSchema.parse(req.body);
+      const created = await storage.createChatMessage(message);
+      res.status(201).json(created);
+    } catch (error: any) {
+      res.status(400).json({ message: error.message || "Failed to send message" });
     }
   });
 
