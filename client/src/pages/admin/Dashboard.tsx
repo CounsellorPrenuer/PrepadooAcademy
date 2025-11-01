@@ -29,6 +29,7 @@ import { BlogsManager } from "@/components/admin/BlogsManager";
 import { TestimonialsManager } from "@/components/admin/TestimonialsManager";
 import { ContactsViewer } from "@/components/admin/ContactsViewer";
 import { PaymentsViewer } from "@/components/admin/PaymentsViewer";
+import type { Admin } from "@shared/schema";
 
 export default function AdminDashboard() {
   const [, setLocation] = useLocation();
@@ -36,7 +37,7 @@ export default function AdminDashboard() {
   const { toast } = useToast();
 
   // Check admin session
-  const { data: admin, isLoading: sessionLoading } = useQuery({
+  const { data: admin, isLoading: sessionLoading } = useQuery<Admin>({
     queryKey: ["/api/admin/session"],
     retry: false,
   });
@@ -79,9 +80,9 @@ export default function AdminDashboard() {
           <div className="flex items-center justify-between">
             <div className="flex items-center gap-3">
               <img 
-                src="/attached_assets/image_1762010289208.png" 
+                src="/attached_assets/prepadoo-academy-logo.png" 
                 alt="Prepadoo Academy Logo" 
-                className="h-10 w-10"
+                className="h-12 w-auto object-contain"
               />
               <div>
                 <div className="font-serif text-xl font-bold text-gradient-orange-purple">
