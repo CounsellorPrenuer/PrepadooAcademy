@@ -1,0 +1,57 @@
+import { useState } from "react";
+
+interface BrandLogoProps {
+  className?: string;
+  height?: string;
+  showText?: boolean;
+  textSize?: string;
+  textClassName?: string;
+}
+
+export function BrandLogo({ 
+  className = "", 
+  height = "h-[42px]",
+  showText = true,
+  textSize = "text-xl",
+  textClassName = ""
+}: BrandLogoProps) {
+  const [imageError, setImageError] = useState(false);
+
+  const handleImageError = () => {
+    setImageError(true);
+  };
+
+  return (
+    <div className={`flex items-center gap-3 ${className}`}>
+      {!imageError ? (
+        <img 
+          src="/attached_assets/image_1762010289208.png" 
+          alt="Prepadoo Academy Logo" 
+          className={`${height} w-auto object-contain`}
+          onError={handleImageError}
+          loading="eager"
+        />
+      ) : (
+        <div className={`${height} w-auto flex items-center justify-center`}>
+          <svg 
+            viewBox="0 0 24 24" 
+            fill="none" 
+            stroke="currentColor" 
+            strokeWidth="2" 
+            strokeLinecap="round" 
+            strokeLinejoin="round"
+            className="h-full w-auto text-primary"
+          >
+            <path d="M22 10v6M2 10l10-5 10 5-10 5z" />
+            <path d="M6 12v5c3 3 9 3 12 0v-5" />
+          </svg>
+        </div>
+      )}
+      {showText && (
+        <div className={`font-serif ${textSize} font-bold text-gradient-orange-purple ${textClassName}`}>
+          Prepadoo Academy
+        </div>
+      )}
+    </div>
+  );
+}

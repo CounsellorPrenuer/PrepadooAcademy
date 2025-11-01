@@ -18,6 +18,7 @@ import { useMutation } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 import { useLocation } from "wouter";
+import { BrandLogo } from "@/components/BrandLogo";
 
 export default function AdminLogin() {
   const [, setLocation] = useLocation();
@@ -60,16 +61,11 @@ export default function AdminLogin() {
       <Card className="w-full max-w-md">
         <CardContent className="p-8 space-y-6">
           <div className="text-center">
-            <div className="flex items-center justify-center gap-3 mb-4">
-              <img 
-                src="/attached_assets/image_1762010289208.png" 
-                alt="Prepadoo Academy Logo" 
-                className="h-12 w-auto object-contain"
-              />
-              <div className="font-serif text-2xl font-bold text-gradient-orange-purple">
-                Prepadoo Academy
-              </div>
-            </div>
+            <BrandLogo 
+              className="justify-center mb-4" 
+              height="h-[48px]"
+              textSize="text-2xl"
+            />
             <h1 className="text-2xl font-bold mb-2">Admin Login</h1>
             <p className="text-muted-foreground">
               Enter your credentials to access the dashboard
