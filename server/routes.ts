@@ -55,10 +55,33 @@ const razorpay = new Razorpay({
 });
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Session middleware
+  // Trust proxy for production deployments (required for secure cookies behind TLS termination)
+  if (process.env.NODE_ENV === "production") {
+    app.set("trust proxy", 1);
+  }
+  
+  // Enforce session secret configuration (required for persistent sessions)
+  const sessionSecret = process.env.SESSION_SECRET;
+  if (!sessionSecret) {
+    throw new Error(
+      "SESSION_SECRET environment variable is required. " +
+      "Sessions will not persist across server restarts without a stable secret. " +
+      "Please set SESSION_SECRET in your environment variables."
+    );
+  }
+  
+  // PostgreSQL session store
+  const PgStore = pgSession(session);
+  
+  // Session middleware with persistent store
   app.use(
     session({
-      secret: process.env.SESSION_SECRET || randomBytes(32).toString("hex"),
+      store: new PgStore({
+        pool,
+        tableName: "session", // PostgreSQL table for sessions
+        createTableIfMissing: true,
+      }),
+      secret: sessionSecret,
       resave: false,
       saveUninitialized: false,
       cookie: {
