@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { studentLoginSchema, type StudentLoginInput } from "@shared/schema";
+import { studentLoginSchema, type StudentLogin } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +18,7 @@ export default function StudentLogin() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const form = useForm<StudentLoginInput>({
+  const form = useForm<StudentLogin>({
     resolver: zodResolver(studentLoginSchema),
     defaultValues: {
       email: "",
@@ -27,11 +27,9 @@ export default function StudentLogin() {
   });
 
   const loginMutation = useMutation({
-    mutationFn: async (data: StudentLoginInput) => {
-      return await apiRequest("/api/student/login", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
+    mutationFn: async (data: StudentLogin) => {
+      const res = await apiRequest("POST", "/api/student/login", data);
+      return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/student/me"] });
@@ -50,7 +48,7 @@ export default function StudentLogin() {
     },
   });
 
-  const onSubmit = (data: StudentLoginInput) => {
+  const onSubmit = (data: StudentLogin) => {
     loginMutation.mutate(data);
   };
 

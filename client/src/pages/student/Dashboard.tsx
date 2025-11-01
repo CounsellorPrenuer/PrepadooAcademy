@@ -28,7 +28,7 @@ import {
   Send,
   ExternalLink
 } from "lucide-react";
-import type { SelectStudent, SelectEnrollment, SelectCourseMaterial, SelectMentorSession, SelectChatMessage, InsertChatMessageInput } from "@shared/schema";
+import type { Student, Enrollment, CourseMaterial, Session, ChatMessage, InsertChatMessage } from "@shared/schema";
 
 export default function StudentDashboard() {
   const [, setLocation] = useLocation();
@@ -40,25 +40,25 @@ export default function StudentDashboard() {
   const chatEndRef = useRef<HTMLDivElement>(null);
 
   // Fetch current student
-  const { data: student, isLoading: loadingStudent } = useQuery<SelectStudent>({
+  const { data: student, isLoading: loadingStudent } = useQuery<Student>({
     queryKey: ["/api/student/me"],
     retry: false,
   });
 
   // Fetch enrollments
-  const { data: enrollments = [], isLoading: loadingEnrollments } = useQuery<SelectEnrollment[]>({
+  const { data: enrollments = [], isLoading: loadingEnrollments } = useQuery<Enrollment[]>({
     queryKey: ["/api/student/enrollments"],
     enabled: !!student,
   });
 
   // Fetch sessions
-  const { data: sessions = [], isLoading: loadingSessions } = useQuery<SelectMentorSession[]>({
+  const { data: sessions = [], isLoading: loadingSessions } = useQuery<Session[]>({
     queryKey: ["/api/student/sessions"],
     enabled: !!student,
   });
 
   // Fetch course materials for selected course
-  const { data: courseMaterials = [], isLoading: loadingMaterials } = useQuery<SelectCourseMaterial[]>({
+  const { data: courseMaterials = [], isLoading: loadingMaterials } = useQuery<CourseMaterial[]>({
     queryKey: ["/api/course", selectedCourse, "materials"],
     queryFn: async () => {
       if (!selectedCourse) return [];
@@ -72,7 +72,7 @@ export default function StudentDashboard() {
   });
 
   // Fetch chat messages
-  const { data: chatMessages = [], isLoading: loadingChat } = useQuery<SelectChatMessage[]>({
+  const { data: chatMessages = [], isLoading: loadingChat } = useQuery<ChatMessage[]>({
     queryKey: ["/api/chat", chatSessionId, "messages"],
     queryFn: async () => {
       const response = await fetch(`/api/chat/${chatSessionId}/messages`, {
@@ -92,9 +92,8 @@ export default function StudentDashboard() {
 
   const logoutMutation = useMutation({
     mutationFn: async () => {
-      return await apiRequest("/api/student/logout", {
-        method: "POST",
-      });
+      const res = await apiRequest("POST", "/api/student/logout");
+      return res.json();
     },
     onSuccess: () => {
       queryClient.clear();
@@ -115,16 +114,13 @@ export default function StudentDashboard() {
 
   const sendMessageMutation = useMutation({
     mutationFn: async (message: string) => {
-      return await apiRequest("/api/chat/messages", {
-        method: "POST",
-        body: JSON.stringify({
-          sessionId: chatSessionId,
-          senderName: student?.name || "Student",
-          senderEmail: student?.email || "",
-          message,
-          isStaff: false,
-        }),
+      const res = await apiRequest("POST", "/api/chat/messages", {
+        sessionId: chatSessionId,
+        senderType: "student",
+        senderName: student?.name || "Student",
+        message,
       });
+      return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/chat", chatSessionId, "messages"] });
@@ -315,7 +311,7 @@ export default function StudentDashboard() {
                           <Calendar className="h-5 w-5 text-primary" />
                         </div>
                         <div>
-                          <h4 className="font-semibold">{session.topic}</h4>
+                          <h4 className="font-semibold">{session.title}</h4>
                           <p className="text-sm text-muted-foreground">
                             {new Date(session.scheduledAt).toLocaleString()}
                           </p>
@@ -434,7 +430,7 @@ export default function StudentDashboard() {
                                   <Calendar className="h-6 w-6 text-primary" />
                                 </div>
                                 <div className="flex-1">
-                                  <h4 className="font-semibold text-lg mb-1">{session.topic}</h4>
+                                  <h4 className="font-semibold text-lg mb-1">{session.title}</h4>
                                   <div className="space-y-1 text-sm text-muted-foreground">
                                     <p className="flex items-center gap-2">
                                       <Clock className="h-4 w-4" />
@@ -478,7 +474,7 @@ export default function StudentDashboard() {
                                   <CheckCircle2 className="h-6 w-6 text-muted-foreground" />
                                 </div>
                                 <div className="flex-1">
-                                  <h4 className="font-semibold text-lg mb-1">{session.topic}</h4>
+                                  <h4 className="font-semibold text-lg mb-1">{session.title}</h4>
                                   <div className="space-y-1 text-sm text-muted-foreground">
                                     <p className="flex items-center gap-2">
                                       <Clock className="h-4 w-4" />
@@ -562,26 +558,15 @@ export default function StudentDashboard() {
                                   </div>
                                 </CardHeader>
                                 <CardContent className="flex gap-2">
-                                  {material.fileUrl && (
+                                  {material.url && (
                                     <Button
                                       variant="default"
                                       size="sm"
-                                      onClick={() => window.open(material.fileUrl!, '_blank')}
-                                      data-testid={`button-download-${material.id}`}
-                                    >
-                                      <Download className="h-4 w-4 mr-2" />
-                                      Download
-                                    </Button>
-                                  )}
-                                  {material.externalUrl && (
-                                    <Button
-                                      variant="outline"
-                                      size="sm"
-                                      onClick={() => window.open(material.externalUrl!, '_blank')}
-                                      data-testid={`button-external-${material.id}`}
+                                      onClick={() => window.open(material.url!, '_blank')}
+                                      data-testid={`button-open-${material.id}`}
                                     >
                                       <ExternalLink className="h-4 w-4 mr-2" />
-                                      Open Link
+                                      Open Material
                                     </Button>
                                   )}
                                 </CardContent>
@@ -624,25 +609,25 @@ export default function StudentDashboard() {
                       {chatMessages.map((msg) => (
                         <div
                           key={msg.id}
-                          className={`flex ${msg.isStaff ? 'justify-start' : 'justify-end'}`}
+                          className={`flex ${msg.senderType === 'admin' ? 'justify-start' : 'justify-end'}`}
                           data-testid={`chat-message-${msg.id}`}
                         >
                           <div
                             className={`max-w-[70%] rounded-lg p-3 ${
-                              msg.isStaff
+                              msg.senderType === 'admin'
                                 ? 'bg-muted'
                                 : 'bg-primary text-primary-foreground'
                             }`}
                           >
                             <div className="flex items-center gap-2 mb-1">
                               <span className="font-semibold text-sm">{msg.senderName}</span>
-                              {msg.isStaff && (
+                              {msg.senderType === 'admin' && (
                                 <Badge variant="secondary" className="text-xs">Staff</Badge>
                               )}
                             </div>
                             <p className="text-sm">{msg.message}</p>
                             <p className="text-xs opacity-70 mt-1">
-                              {new Date(msg.sentAt).toLocaleString()}
+                              {new Date(msg.createdAt).toLocaleString()}
                             </p>
                           </div>
                         </div>

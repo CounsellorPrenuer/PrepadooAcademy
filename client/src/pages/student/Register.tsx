@@ -4,7 +4,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "@/lib/queryClient";
-import { studentRegisterSchema, type StudentRegisterInput } from "@shared/schema";
+import { studentRegisterSchema, type StudentRegister } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
@@ -18,7 +18,7 @@ export default function StudentRegister() {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  const form = useForm<StudentRegisterInput>({
+  const form = useForm<StudentRegister>({
     resolver: zodResolver(studentRegisterSchema),
     defaultValues: {
       email: "",
@@ -29,11 +29,9 @@ export default function StudentRegister() {
   });
 
   const registerMutation = useMutation({
-    mutationFn: async (data: StudentRegisterInput) => {
-      return await apiRequest("/api/student/register", {
-        method: "POST",
-        body: JSON.stringify(data),
-      });
+    mutationFn: async (data: StudentRegister) => {
+      const res = await apiRequest("POST", "/api/student/register", data);
+      return res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/student/me"] });
@@ -52,7 +50,7 @@ export default function StudentRegister() {
     },
   });
 
-  const onSubmit = (data: StudentRegisterInput) => {
+  const onSubmit = (data: StudentRegister) => {
     registerMutation.mutate(data);
   };
 
