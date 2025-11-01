@@ -1,0 +1,102 @@
+Please perform the following checks first:
+
+Inspect the browser console/network tab when the page loads:
+
+Are there 404 errors or broken-image icons for the logo asset?
+
+What is the src attribute of the <img> tag (or CSS background) for the logo?
+
+Is the path correct (e.g., /public/assets/logo.png) or pointing to a missing/moved location?
+
+Confirm the asset physically exists in the project:
+
+Is the logo file present in the correct directory (e.g., assets, public, images) in the Replit file tree?
+
+Is there any uppercase/lowercase mismatch (Linux hosts are case-sensitive)?
+
+Check build/deploy process:
+
+If using a bundler, is the logo imported correctly (import logo from './assets/logo.png')?
+
+Does the compiled build reference the correct path?
+
+Global image handling:
+
+Are there fallback handlers like onError for images?
+
+Are other images broken too (hero photo, mentor image)? This indicates a broader issue.
+
+🛠️ Step 2: Corrections & Implementation
+
+Based on the diagnostics above, apply these changes:
+
+✅ A. Logo Asset Placement
+
+Place the primary logo file (logo.png or .svg) in a consistent folder: e.g., /public/assets/logo.png
+
+Ensure file name is exactly referenced (case sensitive).
+
+Remove any duplicate broken paths.
+
+✅ B. Navbar & Public Pages
+
+In Navbar component:
+
+<a href="/" className="logo-link">
+  <img
+    src="/assets/logo.png"
+    alt="Prepadoo Academy Logo"
+    height="42"
+    style={{ width: 'auto' }}
+    onError={(e) => { e.target.style.display = 'none'; /* fallback to text */ }}
+  />
+  <span className="brand-text">Prepadoo Academy</span>
+</a>
+
+
+Ensure the <a> link wraps the logo and brand text if you want the logo to act as home link.
+
+✅ C. Admin Login & Dashboard Header
+
+On admin login screen: replace broken logo image with correct src="/assets/logo.png" and ensure visible above “Admin Login” header.
+
+On admin dashboard header: same logo path; maintain spacing and same height.
+
+Remove any redundant or incorrect <img> tags referencing old paths.
+
+✅ D. Global Image Fallback
+
+Create a common ImageWithFallback component:
+
+function ImageWithFallback({ src, alt, ...props }) {
+  const [error, setError] = useState(false);
+  if (error) return <span className="fallback-logo">Prepadoo Academy</span>;
+  return <img src={src} alt={alt} onError={() => setError(true)} {...props} />;
+}
+
+
+Use this component for all logos/images to automatically handle missing file cases.
+
+✅ E. Responsive + Styling
+
+Confirm logo is sized properly: height 42px (or proportionally larger on admin header if desired).
+
+Confirm on mobile it scales (e.g., height 36px).
+
+Confirm no broken image icon or alt text purely visible.
+
+✅ F. Final Testing
+
+Reload browser; clear cache; test in “incognito” to avoid cached broken images.
+
+Visit public pages, admin login, and dashboard.
+
+Confirm logo visible everywhere.
+
+Confirm no 404 in network tab for the logo asset.
+
+Confirm other images (mentor photo, hero image) are intact.
+
+🚀 Final Goal
+
+Make the brand logo appear flawlessly and consistently across all pages (public site + admin area). Eliminate broken image placeholders, mismatched paths, and ensure fallback text logic is in place so the logo remains visible even if image fails. After this, the UI should reflect your high-trust premium brand look for Prepadoo Academy.

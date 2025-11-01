@@ -1,4 +1,5 @@
 import { useState } from "react";
+import logoImage from "@assets/Screenshot 2025-11-01 204805_1762019908515.png";
 
 interface BrandLogoProps {
   className?: string;
@@ -27,7 +28,7 @@ export function BrandLogo({
     <div className={`flex items-center gap-3 ${className}`}>
       {!imageError ? (
         <img 
-          src="/attached_assets/Screenshot 2025-11-01 204805_1762019908515.png" 
+          src={logoImage} 
           alt="Prepadoo Academy Logo" 
           className={`${height} w-auto object-contain`}
           onError={handleImageError}
