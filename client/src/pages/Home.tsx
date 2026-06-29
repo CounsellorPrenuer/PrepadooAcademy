@@ -3,24 +3,17 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ArrowRight, BookOpen, FileEdit, Briefcase, GraduationCap, Users, TrendingUp, Award, UserCircle } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
-import type { HomepageContent, Service } from "@shared/schema";
+import { useCms } from "@/hooks/useCms";
+import { imageUrl } from "@/lib/sanity";
 import { useState } from "react";
 import mentorImage from "@assets/Screenshot 2025-11-01 204735_1762015254427.png";
 
 export default function Home() {
   const [imageLoaded, setImageLoaded] = useState(false);
   const [imageError, setImageError] = useState(false);
-
-  const { data: homepage, isLoading: homepageLoading } = useQuery<HomepageContent>({
-    queryKey: ["/api/homepage"],
-  });
-
-  const { data: services, isLoading: servicesLoading } = useQuery<Service[]>({
-    queryKey: ["/api/services"],
-  });
-
-  const featuredServices = services?.filter(s => s.featured).slice(0, 3) || [];
+  const { data } = useCms();
+  const services = data?.services ?? [];
+  const featuredServices = services.slice(0, 3);
 
   return (
     <div className="min-h-screen">
@@ -35,24 +28,17 @@ export default function Home() {
             <div className="space-y-6">
               <Badge variant="secondary" className="text-sm font-medium">
                 <Award className="w-3 h-3 mr-1" />
-                {homepageLoading ? "Loading..." : `${homepage?.statsStudentsMentored || 1000}+ Students Mentored`}
+                1000+ Students Mentored
               </Badge>
               
               <h1 className="text-4xl md:text-5xl lg:text-6xl font-bold leading-tight">
-                <span className="text-gradient-orange-purple font-serif">
-                  {homepageLoading ? "Your Journey," : homepage?.heroTitle || "Your Journey,"}
-                </span>
+                <span className="text-gradient-orange-purple font-serif">Your Journey,</span>
                 <br />
-                <span className="text-foreground">
-                  {homepageLoading ? "Our Guidance" : homepage?.heroSubtitle || "Our Guidance"}
-                </span>
+                <span className="text-foreground">Our Guidance</span>
               </h1>
               
               <p className="text-lg md:text-xl text-muted-foreground leading-relaxed max-w-xl">
-                {homepageLoading 
-                  ? "Expert SAT coaching, admissions guidance, and career mentorship to help you achieve your academic and professional dreams."
-                  : homepage?.heroDescription || "Expert SAT coaching, admissions guidance, and career mentorship to help you achieve your academic and professional dreams."
-                }
+                Expert SAT coaching, admissions guidance, and career mentorship to help you achieve your academic and professional dreams.
               </p>
 
               <div className="flex flex-col sm:flex-row gap-4 pt-4">
@@ -72,21 +58,15 @@ export default function Home() {
               {/* Trust Indicators */}
               <div className="grid grid-cols-3 gap-6 pt-6">
                 <div>
-                  <div className="text-3xl font-bold text-primary" data-testid="stat-students">
-                    {homepageLoading ? "1000+" : `${homepage?.statsStudentsMentored || 1000}+`}
-                  </div>
+                  <div className="text-3xl font-bold text-primary" data-testid="stat-students">1000+</div>
                   <div className="text-sm text-muted-foreground">Students Mentored</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-primary" data-testid="stat-success">
-                    {homepageLoading ? "95%" : `${homepage?.statsSuccessRate || 95}%`}
-                  </div>
+                  <div className="text-3xl font-bold text-primary" data-testid="stat-success">95%</div>
                   <div className="text-sm text-muted-foreground">Success Rate</div>
                 </div>
                 <div>
-                  <div className="text-3xl font-bold text-primary" data-testid="stat-experience">
-                    {homepageLoading ? "10+" : `${homepage?.statsYearsExperience || 10}+`}
-                  </div>
+                  <div className="text-3xl font-bold text-primary" data-testid="stat-experience">10+</div>
                   <div className="text-sm text-muted-foreground">Years Experience</div>
                 </div>
               </div>
@@ -145,39 +125,28 @@ export default function Home() {
           </div>
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {servicesLoading ? (
-              // Loading skeletons
-              [1, 2, 3].map((i) => (
-                <Card key={i} className="hover-elevate cursor-pointer transition-all">
-                  <CardContent className="p-6 space-y-4">
-                    <div className="w-12 h-12 rounded-lg bg-muted animate-pulse" />
-                    <div className="h-6 bg-muted rounded animate-pulse" />
-                    <div className="h-16 bg-muted rounded animate-pulse" />
-                  </CardContent>
-                </Card>
+            {featuredServices.length > 0 ? (
+              featuredServices.map((service) => (
+                <Link key={service._id} href={service.link || "/services"} data-testid={`service-card-${service._id}`}>
+                  <Card className="hover-elevate cursor-pointer transition-all h-full overflow-hidden">
+                    {service.image && (
+                      <img
+                        src={imageUrl(service.image, 600)}
+                        alt={service.image.alt || service.title}
+                        className="w-full h-40 object-cover"
+                        loading="lazy"
+                      />
+                    )}
+                    <CardContent className="p-6 space-y-4">
+                      <h3 className="text-xl font-semibold">{service.title}</h3>
+                      <p className="text-muted-foreground leading-relaxed">{service.description}</p>
+                      <div className="flex items-center text-primary font-medium text-sm pt-2">
+                        Learn More <ArrowRight className="ml-1 w-4 h-4" />
+                      </div>
+                    </CardContent>
+                  </Card>
+                </Link>
               ))
-            ) : featuredServices.length > 0 ? (
-              featuredServices.map((service) => {
-                const IconComponent = getIconComponent(service.icon);
-                return (
-                  <Link key={service.id} href="/services" data-testid={`service-card-${service.id}`}>
-                    <Card className="hover-elevate cursor-pointer transition-all h-full">
-                      <CardContent className="p-6 space-y-4">
-                        <div className="w-12 h-12 rounded-lg gradient-orange-purple flex items-center justify-center">
-                          <IconComponent className="w-6 h-6 text-white" />
-                        </div>
-                        <h3 className="text-xl font-semibold">{service.title}</h3>
-                        <p className="text-muted-foreground leading-relaxed">
-                          {service.description}
-                        </p>
-                        <div className="flex items-center text-primary font-medium text-sm pt-2">
-                          Learn More <ArrowRight className="ml-1 w-4 h-4" />
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </Link>
-                );
-              })
             ) : (
               <div className="col-span-full text-center py-12 text-muted-foreground">
                 No services available yet
@@ -262,7 +231,7 @@ export default function Home() {
                 Get in Touch
               </Button>
             </Link>
-            <Link href="/payment" data-testid="cta-enroll">
+            <Link href="/pricing" data-testid="cta-enroll">
               <Button size="lg" variant="outline" className="bg-white text-primary border-white hover:bg-white/90">
                 Enroll Now
               </Button>
@@ -272,17 +241,4 @@ export default function Home() {
       </section>
     </div>
   );
-}
-
-function getIconComponent(iconName: string) {
-  const icons: Record<string, any> = {
-    BookOpen,
-    FileEdit,
-    Briefcase,
-    GraduationCap,
-    Users,
-    Award,
-    TrendingUp,
-  };
-  return icons[iconName] || BookOpen;
 }

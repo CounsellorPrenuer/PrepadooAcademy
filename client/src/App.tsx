@@ -1,8 +1,9 @@
-import { Switch, Route } from "wouter";
+import { Switch, Route, Router as WouterRouter } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
+import { SITE_BASE } from "@/lib/config";
 import NotFound from "@/pages/not-found";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
@@ -13,75 +14,62 @@ import Workshops from "@/pages/Workshops";
 import Admissions from "@/pages/Admissions";
 import Testimonials from "@/pages/Testimonials";
 import Blog from "@/pages/Blog";
+import BlogPost from "@/pages/BlogPost";
 import Contact from "@/pages/Contact";
-import Payment from "@/pages/Payment";
-import AdminLogin from "@/pages/admin/Login";
-import AdminDashboard from "@/pages/admin/Dashboard";
-import StudentLogin from "@/pages/student/Login";
-import StudentRegister from "@/pages/student/Register";
-import StudentDashboard from "@/pages/student/Dashboard";
+import Pricing from "@/pages/Pricing";
+
+function PageLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <Header />
+      {children}
+      <Footer />
+    </>
+  );
+}
 
 function Router() {
   return (
     <Switch>
-      {/* Public Routes */}
       <Route path="/">
-        <Header />
-        <Home />
-        <Footer />
+        <PageLayout><Home /></PageLayout>
       </Route>
       <Route path="/about">
-        <Header />
-        <About />
-        <Footer />
+        <PageLayout><About /></PageLayout>
       </Route>
       <Route path="/services">
-        <Header />
-        <Services />
-        <Footer />
+        <PageLayout><Services /></PageLayout>
       </Route>
       <Route path="/workshops">
-        <Header />
-        <Workshops />
-        <Footer />
+        <PageLayout><Workshops /></PageLayout>
       </Route>
       <Route path="/admissions">
-        <Header />
-        <Admissions />
-        <Footer />
+        <PageLayout><Admissions /></PageLayout>
       </Route>
       <Route path="/testimonials">
-        <Header />
-        <Testimonials />
-        <Footer />
+        <PageLayout><Testimonials /></PageLayout>
       </Route>
       <Route path="/blog">
-        <Header />
-        <Blog />
-        <Footer />
+        <PageLayout><Blog /></PageLayout>
+      </Route>
+      <Route path="/blog/:slug">
+        <BlogPost />
       </Route>
       <Route path="/contact">
-        <Header />
-        <Contact />
-        <Footer />
+        <PageLayout><Contact /></PageLayout>
+      </Route>
+      <Route path="/pricing">
+        <Pricing />
+      </Route>
+      <Route path="/plans">
+        <Pricing />
       </Route>
       <Route path="/payment">
-        <Header />
-        <Payment />
-        <Footer />
+        <Pricing />
       </Route>
-
-      {/* Admin Routes */}
-      <Route path="/admin/login" component={AdminLogin} />
-      <Route path="/admin/dashboard" component={AdminDashboard} />
-
-      {/* Student Routes */}
-      <Route path="/student/login" component={StudentLogin} />
-      <Route path="/student/register" component={StudentRegister} />
-      <Route path="/student/dashboard" component={StudentDashboard} />
-
-      {/* Fallback to 404 */}
-      <Route component={NotFound} />
+      <Route>
+        <PageLayout><NotFound /></PageLayout>
+      </Route>
     </Switch>
   );
 }
@@ -90,8 +78,10 @@ export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <Toaster />
-        <Router />
+        <WouterRouter base={SITE_BASE}>
+          <Toaster />
+          <Router />
+        </WouterRouter>
       </TooltipProvider>
     </QueryClientProvider>
   );

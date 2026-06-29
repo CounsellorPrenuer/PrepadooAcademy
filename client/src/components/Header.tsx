@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
 import { Link, useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
-import { Menu, X, GraduationCap } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
 
 export function Header() {
@@ -20,6 +20,7 @@ export function Header() {
   const navLinks = [
     { label: "About", path: "/about" },
     { label: "Services", path: "/services" },
+    { label: "Pricing", path: "/pricing" },
     { label: "Workshops", path: "/workshops" },
     { label: "Admissions & SAT", path: "/admissions" },
     { label: "Testimonials", path: "/testimonials" },
@@ -68,13 +69,7 @@ export function Header() {
 
           {/* CTA Button */}
           <div className="hidden lg:flex items-center gap-3">
-            <Link href="/student/login" data-testid="link-student-portal">
-              <Button variant="outline" size="sm">
-                <GraduationCap className="h-4 w-4 mr-2" />
-                Student Portal
-              </Button>
-            </Link>
-            <Link href="/payment" data-testid="link-enroll">
+            <Link href="/pricing" data-testid="link-enroll">
               <Button variant="default" className="bg-primary hover-elevate">
                 Enroll Now
               </Button>
@@ -112,17 +107,7 @@ export function Header() {
                   </Button>
                 </Link>
               ))}
-              <Link href="/student/login" data-testid="mobile-link-student-portal">
-                <Button
-                  variant="outline"
-                  className="w-full mt-2"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <GraduationCap className="h-4 w-4 mr-2" />
-                  Student Portal
-                </Button>
-              </Link>
-              <Link href="/payment" data-testid="mobile-link-enroll">
+              <Link href="/pricing" data-testid="mobile-link-enroll">
                 <Button
                   className="w-full mt-2"
                   onClick={() => setIsMobileMenuOpen(false)}

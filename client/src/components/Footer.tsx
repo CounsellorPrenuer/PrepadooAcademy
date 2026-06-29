@@ -3,6 +3,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Mail, Phone, MapPin, Linkedin, Instagram, Facebook, Twitter } from "lucide-react";
 import { BrandLogo } from "@/components/BrandLogo";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/config";
 
 export function Footer() {
   return (
@@ -63,11 +64,11 @@ export function Footer() {
             <ul className="space-y-3">
               <li className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
                 <Mail className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
-                <span>admin@prepadooacademy.com</span>
+                <span>{CONTACT_EMAIL}</span>
               </li>
               <li className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
                 <Phone className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />
-                <span>+1 (555) 123-4567</span>
+                <span>{CONTACT_PHONE}</span>
               </li>
               <li className="flex items-start gap-2 text-sm text-muted-foreground font-medium">
                 <MapPin className="w-4 h-4 mt-0.5 flex-shrink-0 text-primary" />

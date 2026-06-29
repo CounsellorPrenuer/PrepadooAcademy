@@ -22,17 +22,28 @@ import {
 import { Mail, Phone, MapPin, Send, CheckCircle } from "lucide-react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { insertContactSchema, type InsertContact } from "@shared/schema";
-import { useMutation } from "@tanstack/react-query";
-import { apiRequest } from "@/lib/queryClient";
+import { z } from "zod";
 import { useToast } from "@/hooks/use-toast";
+import { workerPost } from "@/lib/workerApi";
+import { CONTACT_EMAIL, CONTACT_PHONE } from "@/lib/config";
+
+const contactSchema = z.object({
+  name: z.string().min(2, "Name is required"),
+  email: z.string().email("Invalid email address"),
+  phone: z.string().optional(),
+  serviceInterest: z.string().min(1, "Please select a service"),
+  message: z.string().min(10, "Message must be at least 10 characters"),
+});
+
+type ContactForm = z.infer<typeof contactSchema>;
 
 export default function Contact() {
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const { toast } = useToast();
 
-  const form = useForm<InsertContact>({
-    resolver: zodResolver(insertContactSchema),
+  const form = useForm<ContactForm>({
+    resolver: zodResolver(contactSchema),
     defaultValues: {
       name: "",
       email: "",
@@ -42,34 +53,40 @@ export default function Contact() {
     },
   });
 
-  const contactMutation = useMutation({
-    mutationFn: async (data: InsertContact) => {
-      return await apiRequest("POST", "/api/contacts", data);
-    },
-    onSuccess: () => {
+  const onSubmit = async (data: ContactForm) => {
+    setIsSubmitting(true);
+    try {
+      await workerPost("/api/forms/submit", {
+        name: data.name,
+        email: data.email,
+        phone: data.phone || "",
+        message: data.message,
+        serviceType: data.serviceInterest,
+        plan_id: "contact",
+      });
       setIsSubmitted(true);
       form.reset();
       toast({
         title: "Message Sent!",
         description: "We'll get back to you within 24 hours.",
       });
-    },
-    onError: () => {
+    } catch {
+      const subject = encodeURIComponent(`Contact from ${data.name}`);
+      const body = encodeURIComponent(
+        `Name: ${data.name}\nEmail: ${data.email}\nPhone: ${data.phone || "N/A"}\nService: ${data.serviceInterest}\n\n${data.message}`,
+      );
+      window.location.href = `mailto:${CONTACT_EMAIL}?subject=${subject}&body=${body}`;
       toast({
-        title: "Error",
-        description: "Failed to send message. Please try again.",
-        variant: "destructive",
+        title: "Opening email",
+        description: "Your message will be sent via your email app.",
       });
-    },
-  });
-
-  const onSubmit = (data: InsertContact) => {
-    contactMutation.mutate(data);
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
     <div className="min-h-screen pt-32 pb-20">
-      {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-6 mb-16">
         <div className="text-center">
           <Badge variant="secondary" className="mb-4">
@@ -87,7 +104,6 @@ export default function Contact() {
 
       <div className="max-w-7xl mx-auto px-6">
         <div className="grid lg:grid-cols-3 gap-8">
-          {/* Contact Information */}
           <div className="space-y-6">
             <div>
               <h2 className="text-2xl font-bold mb-6">Contact Information</h2>
@@ -99,13 +115,10 @@ export default function Contact() {
                     </div>
                     <div>
                       <div className="font-semibold text-sm mb-1">Email</div>
-                      <div className="text-sm text-muted-foreground">
-                        admin@prepadooacademy.com
-                      </div>
+                      <div className="text-sm text-muted-foreground">{CONTACT_EMAIL}</div>
                     </div>
                   </CardContent>
                 </Card>
-
                 <Card className="hover-elevate">
                   <CardContent className="p-4 flex items-start gap-3">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -113,13 +126,10 @@ export default function Contact() {
                     </div>
                     <div>
                       <div className="font-semibold text-sm mb-1">Phone</div>
-                      <div className="text-sm text-muted-foreground">
-                        +1 (555) 123-4567
-                      </div>
+                      <div className="text-sm text-muted-foreground">{CONTACT_PHONE}</div>
                     </div>
                   </CardContent>
                 </Card>
-
                 <Card className="hover-elevate">
                   <CardContent className="p-4 flex items-start gap-3">
                     <div className="w-10 h-10 rounded-lg bg-primary/10 flex items-center justify-center flex-shrink-0">
@@ -127,28 +137,14 @@ export default function Contact() {
                     </div>
                     <div>
                       <div className="font-semibold text-sm mb-1">Location</div>
-                      <div className="text-sm text-muted-foreground">
-                        Available Worldwide Online
-                      </div>
+                      <div className="text-sm text-muted-foreground">Available Worldwide Online</div>
                     </div>
                   </CardContent>
                 </Card>
               </div>
             </div>
-
-            <Card className="bg-gradient-purple-orange border-0">
-              <CardContent className="p-6 text-white">
-                <h3 className="font-semibold mb-2">Office Hours</h3>
-                <div className="space-y-1 text-sm text-white/90">
-                  <div>Monday - Friday: 9:00 AM - 6:00 PM</div>
-                  <div>Saturday: 10:00 AM - 4:00 PM</div>
-                  <div>Sunday: Closed</div>
-                </div>
-              </CardContent>
-            </Card>
           </div>
 
-          {/* Contact Form */}
           <div className="lg:col-span-2">
             <Card>
               <CardContent className="p-6 md:p-8">
@@ -177,17 +173,12 @@ export default function Contact() {
                             <FormItem>
                               <FormLabel>Full Name *</FormLabel>
                               <FormControl>
-                                <Input
-                                  placeholder="Your name"
-                                  {...field}
-                                  data-testid="input-name"
-                                />
+                                <Input placeholder="Your name" {...field} data-testid="input-name" />
                               </FormControl>
                               <FormMessage />
                             </FormItem>
                           )}
                         />
-
                         <div className="grid md:grid-cols-2 gap-6">
                           <FormField
                             control={form.control}
@@ -196,18 +187,12 @@ export default function Contact() {
                               <FormItem>
                                 <FormLabel>Email *</FormLabel>
                                 <FormControl>
-                                  <Input
-                                    type="email"
-                                    placeholder="your@email.com"
-                                    {...field}
-                                    data-testid="input-email"
-                                  />
+                                  <Input type="email" placeholder="your@email.com" {...field} data-testid="input-email" />
                                 </FormControl>
                                 <FormMessage />
                               </FormItem>
                             )}
                           />
-
                           <FormField
                             control={form.control}
                             name="phone"
@@ -215,18 +200,13 @@ export default function Contact() {
                               <FormItem>
                                 <FormLabel>Phone (Optional)</FormLabel>
                                 <FormControl>
-                                  <Input
-                                    placeholder="+1 (555) 123-4567"
-                                    {...field}
-                                    data-testid="input-phone"
-                                  />
+                                  <Input placeholder="+1 (555) 123-4567" {...field} data-testid="input-phone" />
                                 </FormControl>
                                 <FormMessage />
                               </FormItem>
                             )}
                           />
                         </div>
-
                         <FormField
                           control={form.control}
                           name="serviceInterest"
@@ -253,7 +233,6 @@ export default function Contact() {
                             </FormItem>
                           )}
                         />
-
                         <FormField
                           control={form.control}
                           name="message"
@@ -272,17 +251,14 @@ export default function Contact() {
                             </FormItem>
                           )}
                         />
-
                         <Button
                           type="submit"
                           size="lg"
                           className="w-full hover-elevate"
-                          disabled={contactMutation.isPending}
+                          disabled={isSubmitting}
                           data-testid="button-submit-contact"
                         >
-                          {contactMutation.isPending ? (
-                            "Sending..."
-                          ) : (
+                          {isSubmitting ? "Sending..." : (
                             <>
                               Send Message
                               <Send className="ml-2 w-4 h-4" />

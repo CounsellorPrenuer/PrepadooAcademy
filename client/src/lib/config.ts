@@ -1,0 +1,10 @@
+export const PROJECT_ID = "careercounselor";
+export const SANITY_PROJECT_ID = "o9s3c37w";
+export const SANITY_DATASET = "production";
+export const SANITY_STUDIO_HOST = "prepadooacademy";
+export const GITHUB_PAGES_REPO_NAME = "PrepadooAcademy";
+export const SITE_BASE = "/PrepadooAcademy";
+export const WORKER_URL = "https://multi-tenant-platform.gauravgoodreads.workers.dev";
+export const CONTACT_EMAIL = "admin@prepadooacademy.com";
+export const CONTACT_PHONE = "+1 (555) 123-4567";
+export const LIVE_SITE_URL = "https://counsellorprenuer.github.io/PrepadooAcademy/";
