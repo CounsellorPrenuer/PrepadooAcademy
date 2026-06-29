@@ -1,5 +1,5 @@
 import { useState } from "react";
-import logoImage from "@assets/Screenshot 2025-11-01 204805_1762019908515.png";
+import { logoImage } from "@/lib/brandAssets";
 
 interface BrandLogoProps {
   className?: string;
@@ -12,7 +12,7 @@ interface BrandLogoProps {
 
 export function BrandLogo({ 
   className = "", 
-  height = "h-[42px]",
+  height = "h-[52px]",
   showText = false,
   textSize = "text-xl",
   textClassName = "",

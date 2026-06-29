@@ -2,18 +2,13 @@ import { useState } from "react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Award, BookOpen, Users, Target, Heart, Lightbulb, User } from "lucide-react";
-import { useQuery } from "@tanstack/react-query";
-import type { HomepageContent } from "@shared/schema";
+import { mentorPortrait } from "@/lib/brandAssets";
 
 export default function About() {
   const [imageError, setImageError] = useState(false);
-  const { data: homepage, isLoading } = useQuery<HomepageContent>({
-    queryKey: ["/api/homepage"],
-  });
 
   return (
     <div className="min-h-screen pt-32 pb-20">
-      {/* Hero Section */}
       <section className="max-w-7xl mx-auto px-6 mb-20">
         <div className="text-center mb-12">
           <Badge variant="secondary" className="mb-4">
@@ -24,42 +19,35 @@ export default function About() {
             Meet <span className="text-gradient-orange-purple font-serif">Raghuveer Pasapula</span>
           </h1>
           <p className="text-xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
-            {isLoading 
-              ? "An educator and mentor with a passion for helping students find their path"
-              : homepage?.aboutTitle || "An educator and mentor with a passion for helping students find their path"
-            }
+            An educator and mentor with a passion for helping students find their path
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          {/* Image */}
-          <div className="relative">
-            <div className="relative rounded-2xl overflow-hidden shadow-2xl bg-card">
+        <div className="grid lg:grid-cols-2 gap-10 lg:gap-14 items-stretch">
+          <div className="relative flex items-center justify-center">
+            <div className="absolute -inset-4 rounded-[2rem] bg-gradient-to-br from-primary/20 via-purple-300/20 to-orange-300/20 blur-2xl" />
+            <div className="relative w-full max-w-md lg:max-w-none rounded-3xl overflow-hidden shadow-2xl border border-primary/10 bg-card">
               {!imageError ? (
                 <img
-                  src="/attached_assets/image_1762010263957.png"
-                  alt="Raghuveer Pasapula"
-                  className="w-full h-auto object-cover"
+                  src={mentorPortrait}
+                  alt="Raghuveer Pasapula - Founder and Mentor at Prepadoo Academy"
+                  className="w-full aspect-[3/4] object-cover object-top"
                   data-testid="img-about-raghuveer"
                   onError={() => setImageError(true)}
-                  loading="lazy"
+                  loading="eager"
                 />
               ) : (
-                <div className="w-full aspect-square flex items-center justify-center">
+                <div className="w-full aspect-[3/4] flex items-center justify-center bg-muted">
                   <User className="w-32 h-32 text-muted-foreground" />
                 </div>
               )}
             </div>
           </div>
 
-          {/* Content */}
-          <div className="space-y-6">
+          <div className="flex flex-col justify-center space-y-6">
             <div className="prose prose-lg max-w-none">
               <p className="text-muted-foreground leading-relaxed">
-                {isLoading
-                  ? "I am an educator and mentor with a passion for helping students find their path. Over the years, I have successfully tutored thousands for SAT and mentored students for top universities and B-Schools across the globe."
-                  : homepage?.aboutContent || "I am an educator and mentor with a passion for helping students find their path. Over the years, I have successfully tutored thousands for SAT and mentored students for top universities and B-Schools across the globe."
-                }
+                I am an educator and mentor with a passion for helping students find their path. Over the years, I have successfully tutored thousands for SAT and mentored students for top universities and B-Schools across the globe.
               </p>
               <p className="text-muted-foreground leading-relaxed">
                 With a background in EdTech and corporate training, I bring a unique perspective that combines academic excellence with real-world career insights. At Prepadoo Academy, we prepare students not just for tests, but for their future.
@@ -69,29 +57,22 @@ export default function About() {
               </p>
             </div>
 
-            {/* Stats */}
-            <div className="grid grid-cols-3 gap-4 pt-6">
+            <div className="grid grid-cols-3 gap-4 pt-2">
               <Card className="hover-elevate">
                 <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-primary" data-testid="about-stat-students">
-                    {isLoading ? "1000+" : `${homepage?.statsStudentsMentored || 1000}+`}
-                  </div>
+                  <div className="text-2xl font-bold text-primary" data-testid="about-stat-students">1000+</div>
                   <div className="text-xs text-muted-foreground mt-1">Students</div>
                 </CardContent>
               </Card>
               <Card className="hover-elevate">
                 <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-primary" data-testid="about-stat-success">
-                    {isLoading ? "95%" : `${homepage?.statsSuccessRate || 95}%`}
-                  </div>
+                  <div className="text-2xl font-bold text-primary" data-testid="about-stat-success">95%</div>
                   <div className="text-xs text-muted-foreground mt-1">Success</div>
                 </CardContent>
               </Card>
               <Card className="hover-elevate">
                 <CardContent className="p-4 text-center">
-                  <div className="text-2xl font-bold text-primary" data-testid="about-stat-years">
-                    {isLoading ? "10+" : `${homepage?.statsYearsExperience || 10}+`}
-                  </div>
+                  <div className="text-2xl font-bold text-primary" data-testid="about-stat-years">10+</div>
                   <div className="text-xs text-muted-foreground mt-1">Years</div>
                 </CardContent>
               </Card>
@@ -100,7 +81,6 @@ export default function About() {
         </div>
       </section>
 
-      {/* Core Values */}
       <section className="bg-card/50 py-20">
         <div className="max-w-7xl mx-auto px-6">
           <div className="text-center mb-12">
@@ -114,36 +94,12 @@ export default function About() {
 
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {[
-              {
-                icon: Target,
-                title: "Student-Focused",
-                description: "Every decision we make puts the student's success and well-being first. We tailor our approach to meet individual needs and goals."
-              },
-              {
-                icon: Award,
-                title: "Excellence",
-                description: "We maintain the highest standards in education and mentorship, continuously improving our methods to deliver outstanding results."
-              },
-              {
-                icon: Heart,
-                title: "Empathy",
-                description: "Understanding the challenges students face, we provide compassionate support throughout their academic journey."
-              },
-              {
-                icon: Lightbulb,
-                title: "Innovation",
-                description: "We embrace modern teaching methods and technology to make learning engaging, effective, and accessible."
-              },
-              {
-                icon: Users,
-                title: "Community",
-                description: "Building a supportive network where students, mentors, and families work together towards common goals."
-              },
-              {
-                icon: BookOpen,
-                title: "Lifelong Learning",
-                description: "We instill a passion for continuous growth and development that extends far beyond test scores."
-              }
+              { icon: Target, title: "Student-Focused", description: "Every decision we make puts the student's success and well-being first. We tailor our approach to meet individual needs and goals." },
+              { icon: Award, title: "Excellence", description: "We maintain the highest standards in education and mentorship, continuously improving our methods to deliver outstanding results." },
+              { icon: Heart, title: "Empathy", description: "Understanding the challenges students face, we provide compassionate support throughout their academic journey." },
+              { icon: Lightbulb, title: "Innovation", description: "We embrace modern teaching methods and technology to make learning engaging, effective, and accessible." },
+              { icon: Users, title: "Community", description: "Building a supportive network where students, mentors, and families work together towards common goals." },
+              { icon: BookOpen, title: "Lifelong Learning", description: "We instill a passion for continuous growth and development that extends far beyond test scores." },
             ].map((value, idx) => (
               <Card key={idx} className="hover-elevate transition-all" data-testid={`value-card-${idx}`}>
                 <CardContent className="p-6 space-y-4">
@@ -151,9 +107,7 @@ export default function About() {
                     <value.icon className="w-6 h-6 text-white" />
                   </div>
                   <h3 className="text-xl font-semibold">{value.title}</h3>
-                  <p className="text-muted-foreground leading-relaxed">
-                    {value.description}
-                  </p>
+                  <p className="text-muted-foreground leading-relaxed">{value.description}</p>
                 </CardContent>
               </Card>
             ))}
@@ -161,12 +115,9 @@ export default function About() {
         </div>
       </section>
 
-      {/* Mission Statement */}
       <section className="py-20">
         <div className="max-w-4xl mx-auto px-6 text-center">
-          <h2 className="text-3xl md:text-4xl font-bold mb-6 font-serif">
-            Our Mission
-          </h2>
+          <h2 className="text-3xl md:text-4xl font-bold mb-6 font-serif">Our Mission</h2>
           <p className="text-xl text-muted-foreground leading-relaxed mb-8">
             "To empower students with the knowledge, skills, and confidence they need to achieve their academic dreams and build successful careers. We believe in nurturing not just test-takers, but future leaders who are prepared to make a positive impact in the world."
           </p>

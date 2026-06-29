@@ -5,8 +5,8 @@ import { Badge } from "@/components/ui/badge";
 import { ArrowRight, BookOpen, FileEdit, Briefcase, GraduationCap, Users, TrendingUp, Award, UserCircle } from "lucide-react";
 import { useCms } from "@/hooks/useCms";
 import { imageUrl } from "@/lib/sanity";
+import { mentorPortrait } from "@/lib/brandAssets";
 import { useState } from "react";
-import mentorImage from "@assets/Screenshot 2025-11-01 204735_1762015254427.png";
 
 export default function Home() {
   const [imageLoaded, setImageLoaded] = useState(false);
@@ -18,7 +18,7 @@ export default function Home() {
   return (
     <div className="min-h-screen">
       {/* Hero Section */}
-      <section className="relative pt-32 pb-20 lg:pt-40 lg:pb-32 overflow-hidden">
+      <section className="relative pt-32 pb-24 lg:pt-40 lg:pb-36 overflow-hidden">
         {/* Background Gradient Mesh */}
         <div className="absolute inset-0 gradient-mesh opacity-40" />
         
@@ -72,15 +72,18 @@ export default function Home() {
               </div>
             </div>
 
-            {/* Right: Image */}
-            <div className="relative flex justify-center lg:justify-end">
-              <div className="relative flex flex-col items-center mt-6 lg:mt-0">
-                <div className={`relative w-[165px] h-[165px] rounded-full shadow-md border-2 border-purple-300 overflow-hidden transition-opacity duration-500 ${imageLoaded ? 'opacity-100' : 'opacity-0'}`}>
+            {/* Right: Mentor portrait */}
+            <div className="relative flex justify-center lg:justify-end mt-8 lg:mt-0">
+              <div className="relative w-full max-w-sm sm:max-w-md lg:max-w-lg">
+                <div className="absolute -inset-3 rounded-[2rem] bg-gradient-to-br from-primary/25 via-purple-300/20 to-orange-200/30 blur-xl" />
+                <div
+                  className={`relative rounded-3xl overflow-hidden shadow-2xl border-2 border-primary/15 bg-card transition-opacity duration-500 ${imageLoaded ? "opacity-100" : "opacity-0"}`}
+                >
                   {!imageError ? (
                     <img
-                      src={mentorImage}
+                      src={mentorPortrait}
                       alt="Raghuveer Pasapula - Education Mentor"
-                      className="w-full h-full object-cover object-[center_20%]"
+                      className="w-full aspect-[4/5] object-cover object-top"
                       data-testid="img-mentor"
                       onLoad={() => setImageLoaded(true)}
                       onError={() => {
@@ -89,20 +92,19 @@ export default function Home() {
                       }}
                     />
                   ) : (
-                    <div className="w-full h-full bg-accent flex items-center justify-center">
+                    <div className="w-full aspect-[4/5] bg-accent flex items-center justify-center">
                       <UserCircle className="w-24 h-24 text-muted-foreground" />
                     </div>
                   )}
                 </div>
-                {/* Floating Badge */}
-                <div className="mt-6 bg-card border shadow-lg rounded-xl p-4 hover-elevate">
+                <div className="absolute -bottom-5 left-4 right-4 sm:left-6 sm:right-6 bg-card border shadow-xl rounded-2xl p-4 hover-elevate">
                   <div className="flex items-center gap-3">
-                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-full bg-primary/10 flex items-center justify-center shrink-0">
                       <GraduationCap className="w-6 h-6 text-primary" />
                     </div>
                     <div>
-                      <div className="font-semibold text-sm">Raghuveer Pasapula</div>
-                      <div className="text-xs text-muted-foreground">Founder & Mentor</div>
+                      <div className="font-semibold">Raghuveer Pasapula</div>
+                      <div className="text-sm text-muted-foreground">Founder & Mentor</div>
                     </div>
                   </div>
                 </div>
